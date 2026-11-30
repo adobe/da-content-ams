@@ -17,6 +17,8 @@
 #   HLX_PROD_SERVER_HOST_PAGE    Preview domain, page (e.g. entmseds.page) for trusted cookie origins
 #   GITHUB_ORG                   GitHub org owning the da-live repo (e.g. ssa-eds) for trusted cookie origins
 #   DA_LIVE_REPO                 da-live content repo name (e.g. hlx6-da-live) for trusted cookie origins
+#   DA_SITE_BACKENDS_KV_ID       KV namespace ID of the DA_SITE_BACKENDS site registry (created by ams-eds-terraform)
+#   (HLX_ADMIN is derived from HLX_PROD_SERVER_HOST_PAGE as https://admin.<host>)
 #   (ADMIN_EXCEPTED_ORGS is a fixed default below — not env-driven)
 #
 # Secrets (S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY) are pushed via `wrangler secret
@@ -38,6 +40,10 @@ services = [
   { binding = "daadmin", service = "da-admin-ams-${NODE_ENV}" }
 ]
 
+[[kv_namespaces]]
+binding = "DA_SITE_BACKENDS"
+id = "${DA_SITE_BACKENDS_KV_ID}"
+
 [dev]
 port = 8788
 
@@ -51,6 +57,8 @@ DA_DOMAIN = "${DA_DOMAIN}"
 HLX_PROD_SERVER_HOST_LIVE = "${HLX_PROD_SERVER_HOST_LIVE}"
 HLX_PROD_SERVER_HOST_PAGE = "${HLX_PROD_SERVER_HOST_PAGE}"
 GITHUB_ORG = "${GITHUB_ORG}"
+# Full URL (with scheme): base for site backend ping probes.
+HLX_ADMIN = "https://admin.${HLX_PROD_SERVER_HOST_PAGE}"
 DA_LIVE_REPO = "${DA_LIVE_REPO}"
 
 # Helix Admin IP allowlist (comma-separated NAT egress IPs of helix3--admin).
