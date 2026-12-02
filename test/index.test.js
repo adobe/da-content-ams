@@ -320,7 +320,7 @@ describe('Index Tests', () => {
       expect(optionsRes.status).to.equal(200);
 
       const cookieRes = await worker.fetch(
-        createRequest('https://example.com/org1/site/.gimme_cookie', { headers: { Origin: 'https://da.live' } }),
+        createRequest('https://example.com/org1/site/.gimme_cookie', { headers: { Origin: `https://${DA_DOMAIN}` } }),
         createEnv({ HLX6_MIGRATED_SITES: ['org1/site'] }),
       );
       expect(cookieRes.status).to.equal(401);
